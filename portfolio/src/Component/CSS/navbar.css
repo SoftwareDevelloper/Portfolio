@@ -1,0 +1,139 @@
+/* === GENERAL NAVBAR STYLING === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 12vh;
+  padding: 0 6%;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* === LOGO === */
+.header-logo img {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.header-logo img:hover {
+  transform: scale(1.05);
+}
+
+/* === DESKTOP NAV LINKS === */
+.header-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.header-links a {
+  position: relative;
+  text-decoration: none;
+  font-weight: 500;
+  color: #333;
+  font-size: 17px;
+  transition: color 0.3s ease;
+}
+
+.header-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background-color: #1791c8;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.header-links a:hover {
+  color: #1791c8;
+}
+
+.header-links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* === MOBILE MENU ICON === */
+.menu-icon {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #1791c8;
+  transition: transform 0.3s ease;
+}
+
+.menu-icon:hover {
+  transform: scale(1.1);
+}
+
+/* === MOBILE DROPDOWN MENU === */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 12vh;
+  right: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 1.5rem 0;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+.mobile-menu a {
+  color: #333;
+  text-decoration: none;
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.mobile-menu a:hover {
+  color: #1791c8;
+}
+
+/* === RESPONSIVE BREAKPOINTS === */
+
+/* Tablets and below */
+@media (max-width: 991px) {
+  .header-links {
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .header-logo img {
+    width: 120px;
+  }
+}
+
+/* Small screens */
+@media (max-width: 576px) {
+  .header {
+    height: 10vh;
+    padding: 0 5%;
+  }
+
+  .header-logo img {
+    width: 110px;
+  }
+
+  .mobile-menu a {
+    font-size: 16px;
+  }
+}

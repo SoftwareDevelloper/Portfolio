@@ -1,0 +1,115 @@
+.items {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding: 22px;
+  width: 320px;
+  margin: 20px;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.items:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Image Section */
+.cards_img img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.4s ease;
+}
+
+.items:hover .cards_img img {
+  transform: scale(1.05);
+}
+
+/* Title */
+.card_title {
+  margin-top: 15px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  letter-spacing: 0.3px;
+}
+
+/* Description */
+.card_description p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.5;
+  min-height: 65px;
+  text-align: justify;
+}
+
+/* Tech Badges */
+.tech_badge {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech_badge span {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tech_badge span:hover {
+  background-color: #0369a1;
+  color: #ffffff;
+}
+
+/* GitHub Link */
+.link {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.link span {
+  background-color: #1791c8;
+  color: white;
+  padding: 9px 18px;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.link span:hover {
+  background-color: #126b94;
+  transform: translateY(-2px);
+}
+
+/* Optional subtle shine hover */
+.items::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent);
+  transition: all 0.5s ease;
+}
+
+.items:hover::before {
+  top: 0;
+}
